@@ -39,8 +39,9 @@ interrogate = "python/interrogate"
 interrogate_module = "python/interrogate_module"
 
 [tool.cibuildwheel]
-build = "cp38-* cp313t-* cp314t-*"
-enable = ["cpython-freethreading"]
+# cp313t wheels are built separately with cibuildwheel 3.x, since 4.x has
+# dropped support for it (see .github/workflows/release.yml).
+build = "cp39-* cp314t-* cp315t-*"
 
 [tool.cibuildwheel.linux]
 repair-wheel-command = [
@@ -57,8 +58,3 @@ repair-wheel-command = [
 repair-wheel-command = [
   "copy {wheel} {dest_dir}",
 ]
-
-[[tool.cibuildwheel.overrides]]
-select = "cp38-*"
-inherit.repair-wheel-command = "append"
-repair-wheel-command = "pipx run abi3audit --strict --report {wheel}"
