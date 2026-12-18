@@ -1889,6 +1889,10 @@ template_formal_parameter:
 {
   $$ = CPPType::new_type(new CPPClassTemplateParameter(nullptr));
 }
+        | typename_keyword '=' full_type
+{
+  $$ = CPPType::new_type(new CPPClassTemplateParameter(nullptr, $3));
+}
         | typename_keyword name
 {
   $$ = CPPType::new_type(new CPPClassTemplateParameter($2));
