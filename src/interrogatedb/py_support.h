@@ -222,11 +222,11 @@ EXPCL_PYPANDA PyObject *Dtool_PyModuleInitHelper(const LibraryDef *defs[], const
 // historical inharatence in the for of "is this instance of"..
 EXPCL_PYPANDA PyObject *Dtool_BorrowThisReference(PyObject *self, PyObject *args);
 
+// Adds an item to the dictionary of a Dtool class, invalidating the type cache.
+EXPCL_PYPANDA PyObject *Dtool_AddToDictionary(PyObject *self, PyObject *args);
+
 #define DTOOL_PyObject_HashPointer DtoolInstance_HashPointer
 #define DTOOL_PyObject_ComparePointers DtoolInstance_ComparePointers
-
-EXPCL_PYPANDA PyObject *
-Dtool_AddToDictionary(PyObject *self1, PyObject *args);
 
 EXPCL_PYPANDA PyObject *
 copy_from_make_copy(PyObject *self, PyObject *noargs);
